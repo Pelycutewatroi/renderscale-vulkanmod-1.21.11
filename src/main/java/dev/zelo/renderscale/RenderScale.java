@@ -25,6 +25,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 *///?}
 import dev.zelo.renderscale.accessors.MainRenderTargetSetter;
 import dev.zelo.renderscale.config.RenderScaleConfig;
+import dev.zelo.renderscale.compat.vulkanmod.VulkanModCompat;
 import dev.zelo.renderscale.platform.Platform;
 import me.shedaniel.autoconfig.ConfigHolder;
 import net.minecraft.client.Minecraft;
@@ -345,7 +346,7 @@ public class RenderScale {
 
         if (renderTarget == null) {
 //            renderTarget = new TextureTarget("RenderScale", scaledWidth, scaledHeight, true);
-            renderTarget = new MainTarget(scaledWidth, scaledHeight);
+            renderTarget = VulkanModCompat.newScaledTarget("RenderScale", scaledWidth, scaledHeight);
         }
 
         if (clientRenderTarget == null) {
@@ -661,7 +662,7 @@ public class RenderScale {
     private RenderTarget ensureIntermediateTarget(int width, int height) {
         if (intermediateTarget == null) {
             // TODO: maybe use TextureTarget, we're wasting like 32MB of VRAM here
-            intermediateTarget = new MainTarget(width, height);
+            intermediateTarget = VulkanModCompat.newScaledTarget("FSR: Intermediate", width, height);
 //                intermediateTarget = new TextureTarget("FSR: Intermediate", width, height);
         } else if (intermediateTarget.width != width || intermediateTarget.height != height) {
             intermediateTarget.resize(width, height);
