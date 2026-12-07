@@ -1,0 +1,40 @@
+name: build-1.21.11-fabric
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build RenderScale for Minecraft 1.21.11 (Fabric)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: 25
+          distribution: microsoft
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
+
+      - name: Build 1.21.11 Fabric variant
+        run: ./gradlew :1.21.11-fabric:build --no-daemon --stacktrace --console=plain
+
+      - name: List produced jars
+        run: find . -path '*/build/libs/*.jar' -print
+
+      - name: Upload jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: renderscale-1.21.11-fabric
+          path: |
+            **/build/libs/*.jar
+            !**/build/libs/*-sources.jar
+          if-no-files-found: error
