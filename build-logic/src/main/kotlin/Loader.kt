@@ -73,7 +73,7 @@ sealed class Loader(val id: String) {
                         put("fabric-client-gametest", listOf("${ctx.modGroup}.${ctx.modId}.gametest.RenderScaleClientGameTest"))
                     }
                 },
-                mixins = listOf("${ctx.modId}.mixins.json"),
+                mixins = listOf("${ctx.modId}.mixins.json", "${ctx.modId}.vulkanmod.mixins.json"),
                 depends = ctx.extension.dependencies.required.associate {
                     val modId = it.modid.get()
                     val range = it.fabricLikeVersionRange.get()

@@ -26,6 +26,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.zelo.renderscale.accessors.MainRenderTargetSetter;
 import dev.zelo.renderscale.config.RenderScaleConfig;
 import dev.zelo.renderscale.compat.vulkanmod.VulkanModCompat;
+import dev.zelo.renderscale.compat.vulkanmod.VulkanScaledMain;
 import dev.zelo.renderscale.platform.Platform;
 import me.shedaniel.autoconfig.ConfigHolder;
 import net.minecraft.client.Minecraft;
@@ -363,6 +364,22 @@ public class RenderScale {
             clientRenderTarget = client.gameRenderer.mainRenderTarget();
         }
 
+        if (VulkanModCompat.isActive()) {
+            // VulkanMod draws terrain straight into its main pass, so the scale is applied by swapping
+            // that pass's framebuffer (VulkanScaledMain), not Minecraft's render target.
+            if (shouldScale) {
+                VulkanScaledMain.begin(scaledWidth, scaledHeight);
+            } else {
+                VulkanScaledMain.end();
+                RenderTarget scaledTarget = VulkanScaledMain.target();
+                if (scaledTarget != null) {
+                    blitAndBlendToTexture(scaledTarget, clientRenderTarget,
+                            CONFIG.getConfig().getFilter() ? FilterMode.LINEAR : FilterMode.NEAREST);
+                }
+            }
+            profiler.pop();
+            return;
+        }
         if (shouldScale) {
             setClientRenderTarget(renderTarget);
 

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.zelo.renderscale.compat.vulkanmod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.zelo.renderscale.compat.vulkanmod.VulkanModMixinPlugin",
+  "client": [
+    "MixinDefaultMainPass"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
