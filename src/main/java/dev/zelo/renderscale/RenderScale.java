@@ -332,6 +332,13 @@ public class RenderScale {
     public void setShouldScale(boolean shouldScale) {
         ProfilerFiller profiler = getProfile();
         profiler.push("renderscale_rescaling");
+        // At 100% there is nothing to scale. Leave Minecraft's own main target alone so the
+        // world pass is identical to running without the mod (VulkanMod black-screen fix).
+        if (getConfig().getScale() >= 1.0) {
+            this.shouldScale = false;
+            profiler.pop();
+            return;
+        }
         //? >= 1.21.5 {
         this.shouldScale = shouldScale;
 
