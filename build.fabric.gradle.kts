@@ -168,4 +168,11 @@ dependencies {
     }
 
     modCompileOnly("maven.modrinth:iris:${property("deps.iris")}-fabric")
+
+    // VulkanMod fork (f90b90e) is compile-only: CI builds it into libs/ before this step.
+    // Never bundled into the RenderScale jar.
+    val vulkanModJar = rootProject.file("libs/vulkanmod-f90b90e.jar")
+    if (vulkanModJar.exists()) {
+        compileOnly(files(vulkanModJar))
+    }
 }

@@ -5,15 +5,58 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  vulkanmod:
+    name: Build VulkanMod fork (f90b90e) for compileOnly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Pelycutewatroi/sodium-vulkan-android
+          ref: f90b90ea822e46eb725838e418921cafc0f5f31a
+          path: vulkanmod-fork
+          fetch-depth: 1
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: 21
+          distribution: temurin
+
+      - name: Build fork jar
+        working-directory: vulkanmod-fork
+        run: chmod +x gradlew && ./gradlew build -x test --no-daemon --stacktrace --console=plain
+
+      - name: Collect fork jar
+        run: |
+          set -eu
+          mkdir -p dist
+          JAR=$(find vulkanmod-fork/build/libs -name 'VulkanMod-Android-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -1)
+          echo "fork jar: $JAR"
+          cp "$JAR" dist/vulkanmod-f90b90e.jar
+
+      - name: Upload fork jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulkanmod-f90b90e
+          path: dist/vulkanmod-f90b90e.jar
+          if-no-files-found: error
+
+  renderscale:
     name: Build RenderScale for Minecraft 1.21.11 (Fabric)
+    needs: vulkanmod
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: Setup JDK
+      - name: Download fork jar
+        uses: actions/download-artifact@v4
+        with:
+          name: vulkanmod-f90b90e
+          path: libs
+
+      - name: Setup JDK 25
         uses: actions/setup-java@v4
         with:
           java-version: 25
