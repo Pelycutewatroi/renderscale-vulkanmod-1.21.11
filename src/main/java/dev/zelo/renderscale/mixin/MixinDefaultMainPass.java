@@ -1,4 +1,4 @@
-package dev.zelo.renderscale.compat.vulkanmod.mixin;
+package dev.zelo.renderscale.mixin;
 
 import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
