@@ -23,8 +23,8 @@ public abstract class MixinDefaultMainPass implements ScaledMainPassAccess {
     @Shadow private GpuTexture[] colorAttachmentTextures;
     @Shadow private GpuTextureView[] colorAttachmentTextureViews;
     @Shadow private GpuTexture depthAttachmentTexture;
-    @Shadow private void createRenderPasses();
-    @Shadow private void createAttachmentTextures();
+    @Shadow private abstract void createRenderPasses();
+    @Shadow private abstract void createAttachmentTextures();
 
     @Unique private RenderPassSnapshot renderScale$main;
     @Unique private RenderPassSnapshot renderScale$scaled;
@@ -54,7 +54,7 @@ public abstract class MixinDefaultMainPass implements ScaledMainPassAccess {
         Renderer renderer = Renderer.getInstance();
         RenderPass bound = renderer.getBoundRenderPass();
         if (bound != null && (bound == this.mainRenderPass || bound == this.auxRenderPass)) {
-            renderer.endRenderPass(Renderer.getCommandBuffer());
+            renderer.endRenderPass();
         }
     }
 

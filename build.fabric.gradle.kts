@@ -173,6 +173,6 @@ dependencies {
     // Never bundled into the RenderScale jar.
     val vulkanModJar = rootProject.file("libs/vulkanmod-f90b90e.jar")
     if (vulkanModJar.exists()) {
-        compileOnly(files(vulkanModJar))
+        modCompileOnly(files(vulkanModJar))
     }
 }
