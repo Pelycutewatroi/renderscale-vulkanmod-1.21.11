@@ -23,8 +23,8 @@ public abstract class MixinDefaultMainPass implements ScaledMainPassAccess {
     @Shadow private GpuTexture[] colorAttachmentTextures;
     @Shadow private GpuTextureView[] colorAttachmentTextureViews;
     @Shadow private GpuTexture depthAttachmentTexture;
-    @Shadow private abstract void createRenderPasses();
-    @Shadow private abstract void createAttachmentTextures();
+    @Shadow abstract void createRenderPasses();
+    @Shadow abstract void createAttachmentTextures();
 
     @Unique private RenderPassSnapshot renderScale$main;
     @Unique private RenderPassSnapshot renderScale$scaled;
